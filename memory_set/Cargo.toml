@@ -14,4 +14,4 @@ categories.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-memory_addr = { path = "../memory_addr", version = "0.4" }
+memory_addr = "0.4"

@@ -1,10 +1,7 @@
 [workspace]
 resolver = "2"
 
-members = [
-    "memory_addr",
-    "memory_set",
-]
+members = ["memory_addr", "memory_set"]
 
 [workspace.package]
 version = "0.4.0"
@@ -17,3 +14,6 @@ repository = "https://github.com/arceos-org/axmm_crates"
 # keywords = ["let member have their own keywords"]
 categories = ["os", "memory-management", "no-std"]
 rust-version = "1.70.0"
+
+[patch.crates-io]
+memory_addr = { path = "memory_addr" }
