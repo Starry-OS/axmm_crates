@@ -14,4 +14,5 @@ categories.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+axerrno = "0.1"
 memory_addr = "0.4"

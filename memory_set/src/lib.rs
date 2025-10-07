@@ -10,6 +10,8 @@ mod set;
 #[cfg(test)]
 mod tests;
 
+use axerrno::AxError;
+
 pub use self::area::MemoryArea;
 pub use self::backend::MappingBackend;
 pub use self::set::MemorySet;
@@ -23,6 +25,16 @@ pub enum MappingError {
     AlreadyExists,
     /// The backend page table is in a bad state.
     BadState,
+}
+
+impl From<MappingError> for AxError {
+    fn from(value: MappingError) -> Self {
+        match value {
+            MappingError::InvalidParam => AxError::InvalidInput,
+            MappingError::AlreadyExists => AxError::AlreadyExists,
+            MappingError::BadState => AxError::BadState,
+        }
+    }
 }
 
 /// A [`Result`] type with [`MappingError`] as the error type.
